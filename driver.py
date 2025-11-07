@@ -104,7 +104,7 @@ def main():
     print("4. Minimize Rwanda")
 
     # user will enter their option per strategy
-    option = input("Option: 1, 2, 3, 4 ")
+    option = input("Option: 1, 2, 3, 4")
 
     if option == "1":
         strategy = Strategy(warehouse, blend_list)
@@ -119,7 +119,7 @@ def main():
         strategy = MinimizeRwanda(warehouse, blend_list)
         strategy.driver()
     else:
-        print("Invalid input. Please run again and choose 1–4.")
+        print("Invalid input")
 
 if __name__ == "__main__":
     main()

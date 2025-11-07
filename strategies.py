@@ -3,6 +3,12 @@ from warehouse import Warehouse
 
 class Strategy:
 
+    '''
+    initialize blend_list and warehouse 
+
+    these variables are read in within driver.py
+    '''
+
     def __init__(self, warehouse, blend_list):
 
         self.blend_list = blend_list
@@ -64,7 +70,7 @@ class Strategy:
 
             remaining = self.warehouse.remaining()
 
-            # weigthed calculation 
+            # weighted calculation for each bean
             weighted_ethiopia = 1.0 / (remaining["Ethiopia"] + 0.000001)
             weighted_honduras = 1.0 / (remaining["Honduras"] + 0.000001)
             weighted_rwanda = 1.0 / (remaining["Rwanda"] + 0.000001) # added a small integer for rounding with 0
@@ -97,11 +103,20 @@ class Strategy:
                     scarce_beans = use["Ethiopia"] * weighted_ethiopia + use["Honduras"] * weighted_honduras + use["Rwanda"] * weighted_rwanda # denominator of weighted beans
                     score = income_efficiency(current) / scarce_beans if scarce_beans > 0 else 0 # weighted income efficiency score
 
+                    '''
+                    if the current score is greater than the previous best_score
+
+                    set this score to the best
+
+                    and the current node to best blend
+
+                    continue to do this until current is none
+                    '''
 
                     if score > best_score:
                         best_score = score
                         best_blend = current
-                current = current.next # continue node traversal
+                current = current.next 
             
             '''
             increment income from revenue of each best_blend
